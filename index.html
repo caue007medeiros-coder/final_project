@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Trace — Arquivo Global de Avistamentos</title>
+<meta name="description" content="Globo interativo com relatos de avistamentos, da arte rupestre a 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🛸%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Orbitron:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="rk"><feTurbulence type="fractalNoise" baseFrequency=".03 .07" numOctaves="4" seed="4"/><feColorMatrix values=".6 0 0 0 .3 0 .45 0 0 .18 0 0 .3 0 .08 0 0 0 0 1"/></filter>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1040"/><stop offset="1" stop-color="#4a2f9a"/></linearGradient>
+<symbol id="ufo" viewBox="0 0 64 36"><ellipse cx="32" cy="14" rx="12" ry="11" fill="#c4b5fd"/><ellipse cx="32" cy="23" rx="30" ry="9" fill="#7c3aed" stroke="#e9d5ff" stroke-width="1.5"/><circle cx="14" cy="24" r="2" fill="#fde68a"/><circle cx="32" cy="27" r="2" fill="#fde68a"/><circle cx="50" cy="24" r="2" fill="#fde68a"/></symbol>
+<symbol id="al" viewBox="0 0 100 130"><path d="M50 4C22 4 6 30 12 58c5 26 22 40 38 40s33-14 38-40C94 30 78 4 50 4z"/><path fill="#05060f" d="M16 54c14-8 26 4 30 22-18 6-32-4-30-22zm68 0c-14-8-26 4-30 22 18 6 32-4 30-22z"/><path d="M38 98h24v28H38z"/></symbol>
+<symbol id="fg" viewBox="0 0 20 44"><ellipse cx="10" cy="7" rx="6" ry="7" fill="currentColor"/><path d="M10 14v18M2 21l8 4 8-4M10 32l-6 11M10 32l6 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</defs></svg>
+<header class="top">
+<a class="lg" href="#inicio" aria-label="Cosmic Trace, início"><svg width="84" height="48" viewBox="0 0 64 36" aria-hidden="true" style="filter:drop-shadow(0 0 8px #8b5cf6)"><use href="#ufo"/></svg><span><b>COSMIC TRACE</b><small>Arquivo Global de Avistamentos</small></span></a>
+<nav aria-label="Principal"><ul>
+<li><a href="#inicio" data-i="🏠" aria-current="page">Início</a></li>
+<li><a href="#mapa" data-i="🗺">Mapa</a></li>
+<li><a href="#registros" data-i="📅">Registros</a></li>
+<li><a href="#sobre" data-i="ℹ️">Sobre</a></li>
+<li><button data-ac data-i="♿">Acessibilidade</button></li>
+</ul></nav>
+<details class="um"><summary id="un">Visitante</summary><button class="bt" id="out">Sair da conta</button></details>
+</header>
+<main id="main">
+<svg class="al" viewBox="0 0 100 130" aria-hidden="true"><use href="#al"/></svg>
+<div class="gr" id="inicio">
+<section aria-labelledby="h1">
+<h1 id="h1">Explore, <span class="g1">Registre,</span><br>Descubra <span class="g1">o</span> <span class="g2">Desconhecido.</span></h1>
+<p>Um arquivo mundial de relatos de avistamentos, da arte rupestre aos dias atuais.</p>
+<ul class="st pn" aria-label="Números do arquivo">
+<li><span aria-hidden="true">🌐</span><div><b id="n1">0</b><span>Registros</span></div></li>
+<li><span aria-hidden="true">📍</span><div><b id="n2">0</b><span>Países</span></div></li>
+<li><span aria-hidden="true">📅</span><div><b id="n3">0</b><span>anos de história</span></div></li>
+</ul>
+<section class="cr pn" aria-roledescription="carrossel" aria-label="Relatos em destaque">
+<h2><span aria-hidden="true">★</span> Relatos em Destaque<span class="ar"><button class="ib" id="cp" aria-label="Pausar carrossel">⏸</button><button class="ib" id="cv" aria-label="Relato anterior">‹</button><button class="ib" id="cn" aria-label="Próximo relato">›</button></span></h2>
+<button class="cs" id="cs"></button><div class="dots" id="dots" aria-hidden="true"></div>
+</section>
+</section>
+<section class="gl" id="mapa" aria-label="Globo interativo com os relatos. Use as setas do teclado para girar e + ou - para aproximar.">
+<div id="map"></div>
+<div class="zc"><button class="ib" id="zi" aria-label="Aproximar">+</button><button class="ib" id="zo" aria-label="Afastar">−</button><button class="ib" id="zl" aria-label="Ir para minha localização">⌖</button></div>
+</section>
+<div>
+<form class="fb pn" id="ff" role="search" aria-label="Pesquisar relatos">
+<label>📅 Ano: <select id="fy"></select></label>
+<label>🌐 Região: <select id="fr"><option value="">Todas as regiões</option><option value="SA">América do Sul</option><option value="NA">América do Norte</option><option value="EU">Europa</option><option value="AS">Ásia</option><option value="AF">África</option><option value="OC">Oceania</option></select></label>
+<label><span class="vh">Palavra-chave</span><input id="fq" type="search" placeholder="🔎 Palavra-chave"></label>
+<button class="bt">🔍 Buscar</button>
+</form>
+<section class="rg pn" id="registrar" aria-labelledby="hr">
+<svg class="holo" id="ho" viewBox="0 0 100 130" aria-hidden="true"><use href="#al"/></svg>
+<h2 id="hr">🛸 Registrar um Relato</h2>
+<p>Compartilhe sua experiência com o mundo.</p>
+<form id="fr2" novalidate>
+<label class="fd" for="lc">📍 Local do Avistamento</label>
+<div class="pk"><input id="lc" autocomplete="off" placeholder="Selecione no mapa ou digite uma cidade…"><button type="button" class="ib" id="pk" aria-label="Escolher o local clicando no globo">🗺</button></div>
+<span class="fd">🖼 Anexar Imagem</span>
+<label class="dz"><input class="vh" id="im" type="file" accept="image/*"><span id="dt">⬆ Arraste uma imagem aqui<br>ou clique para selecionar</span><img id="pv" hidden alt="Pré-visualização da imagem anexada"></label>
+<label class="fd" for="ds">💬 Descrição do Relato</label>
+<textarea id="ds" minlength="20" maxlength="600" placeholder="Conte como foi o seu relato…"></textarea>
+<p class="er" id="rm" role="alert"></p>
+<button class="bt" style="width:100%">✈ Enviar Relato</button>
+</form>
+</section>
+</div>
+</div>
+<section class="lt pn" id="registros" aria-labelledby="hl">
+<header><h2 id="hl">🪐 Últimos Relatos</h2><hr aria-hidden="true"><button class="lk" id="va">Ver todos os registros →</button></header>
+<p class="m" id="cfn" hidden>Mostrando só: <b></b> <button class="lk" id="clr">Limpar filtro</button></p>
+<div class="cd" id="cd"></div>
+</section>
+<div class="sb">
+<section class="pn" id="sobre" aria-labelledby="hs"><h2 id="hs">Sobre o Cosmic Trace</h2>
+<p>Cada ponto do globo é um relato de notícia, arquivo público ou arte antiga, sempre com a fonte. Um relato não prova origem extraterrestre: balões, aeronaves, satélites e meteoros explicam muitos casos.</p>
+<div class="x3"><div><h3>🌍 Explore</h3><p class="m">Gire e aproxime o globo. Anéis pulsantes mostram os países com mais relatos.</p></div><div><h3>📝 Registre</h3><p class="m">Escolha o local, anexe uma imagem e conte o que viu.</p></div><div><h3>🔭 Descubra</h3><p class="m">Filtre por ano ou região, da pré-história até hoje.</p></div></div></section>
+<section class="pn" id="contato" aria-labelledby="hc"><h2 id="hc">Contato</h2>
+<form id="fc"><label class="fd" for="c1">Nome</label><input id="c1" name="nm" required autocomplete="name">
+<label class="fd" for="c2">E-mail</label><input id="c2" name="mail" type="email" required autocomplete="email">
+<label class="fd" for="c3">Assunto</label><select id="c3" name="as"><option>Dúvida</option><option>Sugestão</option><option>Denunciar um relato</option><option>Outro</option></select>
+<label class="fd" for="c4">Mensagem</label><textarea id="c4" name="tx" required></textarea>
+<p class="er" id="cm" role="status"></p><button class="bt">Enviar mensagem</button></form></section>
+</div>
+</main>
+<footer>
+<a class="lg" href="#inicio"><svg width="56" height="32" viewBox="0 0 64 36" aria-hidden="true"><use href="#ufo"/></svg><span><b style="font-size:1.1rem">COSMIC TRACE</b><small>Arquivo Global de Avistamentos</small></span></a>
+<nav aria-label="Rodapé"><ul><li><a href="#sobre">Sobre</a></li><li><a href="#contato">Contato</a></li><li><a href="#" data-info="t">Termos de Uso</a></li><li><a href="#" data-info="p">Privacidade</a></li><li><a href="#" data-ac>Acessibilidade</a></li></ul></nav>
+<div class="so"><span aria-hidden="true">☀️</span><button class="sw" id="th" role="switch" aria-checked="true" aria-label="Modo escuro"></button><span aria-hidden="true">🌙</span>
+<a href="https://github.com/" aria-label="GitHub (substitua pelo link do seu repositório)">GH</a><a href="https://www.youtube.com/" aria-label="YouTube">▶</a></div>
+<p class="tag">Porque o universo ainda guarda segredos…</p>
+</footer>
+<dialog id="auth" aria-labelledby="at"><div class="bx pn">
+<h2 id="at">🛸 COSMIC TRACE</h2><p>Crie uma conta ou entre para navegar pelo arquivo e registrar relatos.</p>
+<div class="tb" role="tablist" aria-label="Acesso"><button role="tab" data-t="in" aria-selected="true">Entrar</button><button role="tab" data-t="up" aria-selected="false">Criar conta</button></div>
+<form id="f-in"><label class="fd" for="i1">E-mail</label><input id="i1" name="mail" type="email" required autocomplete="email"><label class="fd" for="i2">Senha</label><input id="i2" name="pw" type="password" required autocomplete="current-password"><p class="er" role="alert"></p><button class="bt" style="width:100%">Entrar</button><button type="button" class="lk" data-t="fg">Esqueci minha senha</button></form>
+<form id="f-up" hidden><label class="fd" for="u1">Nome de usuário</label><input id="u1" name="nm" required minlength="2" autocomplete="username"><label class="fd" for="u2">E-mail</label><input id="u2" name="mail" type="email" required autocomplete="email"><label class="fd" for="u3">Senha (mín. 6 caracteres)</label><input id="u3" name="pw" type="password" required minlength="6" autocomplete="new-password"><label class="fd" for="u4">Confirmar senha</label><input id="u4" name="pw2" type="password" required autocomplete="new-password"><p class="er" role="alert"></p><button class="bt" style="width:100%">Criar conta</button></form>
+<form id="f-fg" hidden><p>Informe o e-mail cadastrado e a nova senha (a redefinição ocorre neste navegador).</p><label class="fd" for="g1">E-mail</label><input id="g1" name="mail" type="email" required><label class="fd" for="g2">Nova senha</label><input id="g2" name="pw" type="password" required minlength="6" autocomplete="new-password"><p class="er" role="alert"></p><button class="bt" style="width:100%">Redefinir senha</button><button type="button" class="lk" data-t="in">Voltar</button></form>
+</div></dialog>
+<dialog id="ac" aria-labelledby="act"><h2 id="act">♿ Acessibilidade</h2>
+<div class="row">Tema <span><button class="bt" data-th="light">☀️ Claro</button> <button class="bt" data-th="dark">🌙 Escuro</button></span></div>
+<div class="row">Tamanho do texto <span><button class="ib" data-fs="-10" aria-label="Diminuir texto">A−</button> <output id="fo">100%</output> <button class="ib" data-fs="10" aria-label="Aumentar texto">A+</button></span></div>
+<label class="row">Alto contraste <input type="checkbox" data-k="hc"></label>
+<label class="row">Reduzir animações <input type="checkbox" data-k="rm"></label>
+<label class="row">Fonte de leitura fácil <input type="checkbox" data-k="ax"></label>
+<label class="row">Mais espaço entre linhas <input type="checkbox" data-k="ls"></label>
+<form method="dialog" class="row"><button type="button" class="lk" id="rs">Restaurar padrão</button><button class="bt">Fechar</button></form></dialog>
+<dialog id="info" aria-labelledby="it"><h2 id="it"></h2><p id="ip"></p><form method="dialog"><button class="bt">Fechar</button></form></dialog>
+<div id="et" role="dialog" aria-modal="true" aria-label="Surpresa: E.T. telefone minha casa"><div class="mn"><span class="bk" aria-hidden="true">🚲<small>👽</small></span></div><p>E.T. telefone, minha casa… ☎️</p><button class="bt" id="ec">Fechar</button></div>
+<div id="lv" class="vh" role="status" aria-live="polite"></div>
+<div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
